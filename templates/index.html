@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}Kids Comic Library - Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">For Little Readers</span>
+    <h1 class="hero-headline">STORIES<br>THAT BUILD<br>CHARACTER.</h1>
+    <p class="hero-body">AI-generated comic stories tailored to your child's age, with powerful moral lessons woven into every panel.</p>
+    <div class="hero-ctas">
+      <a href="{{ url_for('parent_login') }}" class="btn-hero-primary">Read Stories</a>
+      <a href="{{ url_for('admin_login') }}" class="btn-hero-secondary">For Admins →</a>
+    </div>
+    <div class="hero-stats">
+      <span class="stat-pill">50+ Stories</span>
+      <span class="stat-pill">7 Morals</span>
+      <span class="stat-pill">5 Age Groups</span>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-right-deco">COMICS</div>
+    <div class="cards-stack">
+      <div class="story-mini-card card-1">
+        <div class="mini-card-emoji">🐰</div>
+        <div class="mini-card-title">The Honest Rabbit</div>
+        <div class="mini-card-badge">Honesty · Age 6</div>
+      </div>
+      <div class="story-mini-card card-2">
+        <div class="mini-card-emoji">🐢</div>
+        <div class="mini-card-title">The Brave Turtle</div>
+        <div class="mini-card-badge">Courage · Age 7</div>
+      </div>
+      <div class="story-mini-card card-3">
+        <div class="mini-card-emoji">🦊</div>
+        <div class="mini-card-title">The Kind Fox</div>
+        <div class="mini-card-badge">Kindness · Age 5</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<div class="ticker-wrapper">
+  <div class="ticker-1">
+    <div class="ticker-track ticker-track-1">
+      <span class="ticker-item">HONESTY ✦</span>
+      <span class="ticker-item">COURAGE ✦</span>
+      <span class="ticker-item">SHARING ✦</span>
+      <span class="ticker-item">KINDNESS ✦</span>
+      <span class="ticker-item">RESPECT ✦</span>
+      <span class="ticker-item">PATIENCE ✦</span>
+      <span class="ticker-item">HONESTY ✦</span>
+      <span class="ticker-item">COURAGE ✦</span>
+      <span class="ticker-item">SHARING ✦</span>
+      <span class="ticker-item">KINDNESS ✦</span>
+      <span class="ticker-item">RESPECT ✦</span>
+      <span class="ticker-item">PATIENCE ✦</span>
+    </div>
+  </div>
+  <div class="ticker-2">
+    <div class="ticker-track ticker-track-2">
+      <span class="ticker-item">ANIMALS ✦</span>
+      <span class="ticker-item">FRIENDSHIP ✦</span>
+      <span class="ticker-item">ADVENTURE ✦</span>
+      <span class="ticker-item">NATURE ✦</span>
+      <span class="ticker-item">FAMILY ✦</span>
+      <span class="ticker-item">ANIMALS ✦</span>
+      <span class="ticker-item">FRIENDSHIP ✦</span>
+      <span class="ticker-item">ADVENTURE ✦</span>
+      <span class="ticker-item">NATURE ✦</span>
+      <span class="ticker-item">FAMILY ✦</span>
+      <span class="ticker-item">ANIMALS ✦</span>
+      <span class="ticker-item">FRIENDSHIP ✦</span>
+    </div>
+  </div>
+</div>
+
+
+<section class="section">
+  <div class="section-header">
+    <div class="section-title">HOW IT WORKS</div>
+    <div class="section-underline"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card feature-card-1">
+      <div class="feature-num">01</div>
+      <div class="feature-icon">🤖</div>
+      <div class="feature-title">AI Story Generation</div>
+      <div class="feature-desc">Admins pick a theme, moral, character, and age group. Claude AI crafts a unique comic story in seconds.</div>
+      <div class="feature-arrow">LEARN MORE →</div>
+    </div>
+    <div class="feature-card feature-card-2">
+      <div class="feature-num">02</div>
+      <div class="feature-icon">✅</div>
+      <div class="feature-title">Admin Review & Publish</div>
+      <div class="feature-desc">Stories are saved as drafts first. Admins preview each story panel-by-panel before publishing to the library.</div>
+      <div class="feature-arrow">LEARN MORE →</div>
+    </div>
+    <div class="feature-card feature-card-3">
+      <div class="feature-num">03</div>
+      <div class="feature-icon">📖</div>
+      <div class="feature-title">Parents Browse & Read</div>
+      <div class="feature-desc">Parents log in, filter stories by moral or theme, and read them with their children in a comic-panel format.</div>
+      <div class="feature-arrow">LEARN MORE →</div>
+    </div>
+  </div>
+</section>
+
+
+<section class="morals-section">
+  <div class="section-header">
+    <div class="section-title">STORIES BY MORAL</div>
+    <div class="section-underline" style="background:#00FFFF;"></div>
+  </div>
+  <div class="morals-grid">
+    <div class="moral-card moral-c1">
+      <div class="moral-emoji">🤝</div>
+      <div class="moral-title">HONESTY</div>
+      <div class="moral-count">8 Stories</div>
+      <div class="moral-arrow">→</div>
+    </div>
+    <div class="moral-card moral-c2">
+      <div class="moral-emoji">🦁</div>
+      <div class="moral-title">COURAGE</div>
+      <div class="moral-count">6 Stories</div>
+      <div class="moral-arrow">→</div>
+    </div>
+    <div class="moral-card moral-c3">
+      <div class="moral-emoji">🎁</div>
+      <div class="moral-title">SHARING</div>
+      <div class="moral-count">7 Stories</div>
+      <div class="moral-arrow">→</div>
+    </div>
+    <div class="moral-card moral-c4">
+      <div class="moral-emoji">💛</div>
+      <div class="moral-title">KINDNESS</div>
+      <div class="moral-count">9 Stories</div>
+      <div class="moral-arrow">→</div>
+    </div>
+    <div class="moral-card moral-c5">
+      <div class="moral-emoji">🙏</div>
+      <div class="moral-title" style="color:#FDEE00;">RESPECT</div>
+      <div class="moral-count">5 Stories</div>
+      <div class="moral-arrow" style="color:#FDEE00;">→</div>
+    </div>
+    <div class="moral-card moral-c6">
+      <div class="moral-emoji">⏳</div>
+      <div class="moral-title">PATIENCE</div>
+      <div class="moral-count">6 Stories</div>
+      <div class="moral-arrow">→</div>
+    </div>
+  </div>
+</section>
+{% endblock %}

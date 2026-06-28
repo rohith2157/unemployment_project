@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Generate Story - Kids Comic Library{% endblock %}
+
+{% block navbar %}
+<nav class="nb-nav">
+  <div class="nb-nav-brand">
+    <span class="nb-nav-brand-text">Admin Panel</span>
+    <span class="nb-tag-lemon">Kids Comic Library</span>
+  </div>
+  <div class="nb-nav-links">
+    <a class="nb-nav-link" href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+    <a class="nb-nav-link active" href="{{ url_for('generate_story') }}">Generate Story</a>
+  </div>
+  <div class="nb-nav-right">
+    <span class="nb-welcome">Welcome, {{ session.get('username', 'Admin') | upper }}!</span>
+    <a href="{{ url_for('logout') }}" class="nb-btn-black">Logout</a>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="nb-page">
+  <div class="nb-title-banner" style="padding: 24px 40px;">
+    <span class="nb-title-text" style="font-size: 56px;">Generate AI Story</span>
+    <a href="{{ url_for('admin_dashboard') }}" class="nb-btn-black" style="background:#FFF; color:#000;">← Back</a>
+  </div>
+
+  <div class="nb-gen-section">
+
+    <div class="nb-gen-left">
+      <div class="nb-card-header-lemon">
+        <div class="nb-card-header-title">Story Settings</div>
+      </div>
+      <div class="nb-card-body">
+        <form id="generateForm" action="{{ url_for('generate_story') }}" method="POST">
+            <div class="nb-field">
+              <label class="nb-field-label">Theme</label>
+              <select class="nb-input" name="theme" required>
+                <option value="Animals" {% if form_data.get('theme') == 'Animals' %}selected{% endif %}>Animals</option>
+                <option value="Friendship" {% if form_data.get('theme') == 'Friendship' %}selected{% endif %}>Friendship</option>
+                <option value="Adventure" {% if form_data.get('theme') == 'Adventure' %}selected{% endif %}>Adventure</option>
+                <option value="Nature" {% if form_data.get('theme') == 'Nature' %}selected{% endif %}>Nature</option>
+                <option value="Family" {% if form_data.get('theme') == 'Family' %}selected{% endif %}>Family</option>
+              </select>
+            </div>
+            <div class="nb-field">
+              <label class="nb-field-label">Moral</label>
+              <select class="nb-input" name="moral" required>
+                <option value="Honesty" {% if form_data.get('moral') == 'Honesty' %}selected{% endif %}>Honesty</option>
+                <option value="Courage" {% if form_data.get('moral') == 'Courage' %}selected{% endif %}>Courage</option>
+                <option value="Sharing" {% if form_data.get('moral') == 'Sharing' %}selected{% endif %}>Sharing</option>
+                <option value="Kindness" {% if form_data.get('moral') == 'Kindness' %}selected{% endif %}>Kindness</option>
+                <option value="Respect" {% if form_data.get('moral') == 'Respect' %}selected{% endif %}>Respect</option>
+                <option value="Patience" {% if form_data.get('moral') == 'Patience' %}selected{% endif %}>Patience</option>
+              </select>
+            </div>
+            <div class="nb-field">
+              <label class="nb-field-label">Main Character</label>
+              <input type="text" class="nb-input" name="character" placeholder="e.g. Rabbit, Turtle, Fox" value="{{ form_data.get('character', '') }}" required>
+            </div>
+            <div class="nb-field">
+              <label class="nb-field-label">Target Age</label>
+              <input type="number" class="nb-input" name="age" placeholder="4 to 8" min="4" max="8" value="{{ form_data.get('age', 6) }}" required>
+            </div>
+            <div class="nb-field">
+              <label class="nb-field-label">Story Title</label>
+              <input type="text" class="nb-input" name="title" placeholder="Enter a title for this story" maxlength="60" value="{{ form_data.get('title', '') }}" required>
+              <div class="nb-char-counter">Title is required</div>
+            </div>
+            <button type="submit" class="nb-btn-generate">Generate Story ✦</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="nb-gen-right">
+      <div class="nb-card-header-black">
+        <div class="nb-card-header-title white">Story Preview</div>
+      </div>
+      
+      {% if generated_story %}
+          {% if generated_story.startswith('Error') %}
+              <div class="nb-card-body" style="background:#FFFDE7; color:red; font-weight:bold; font-family:'Space Grotesk', sans-serif;">
+                  {{ generated_story }}
+              </div>
+          {% else %}
+              <div class="nb-terminal" style="background:#FFFDE7; color:#000; border-bottom:none;">
+                  <div style="white-space: pre-wrap; font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 500; line-height: 1.6;">{{ generated_story }}</div>
+              </div>
+              <div style="padding: 24px; border-top: 3px solid #000; display:flex; gap:16px;">
+                  <form action="{{ url_for('save_story') }}" method="POST" style="flex:1; margin:0;">
+                      <input type="hidden" name="theme" value="{{ form_data.get('theme') }}">
+                      <input type="hidden" name="moral" value="{{ form_data.get('moral') }}">
+                      <input type="hidden" name="character" value="{{ form_data.get('character') }}">
+                      <input type="hidden" name="age" value="{{ form_data.get('age') }}">
+                      <input type="hidden" name="title" value="{{ form_data.get('title') }}">
+                      <input type="hidden" name="content" value="{{ generated_story }}">
+                      <button type="submit" class="nb-btn-save" style="margin:0; width:100%; box-shadow: 4px 4px 0 #555;">💾 SAVE DRAFT</button>
+                  </form>
+                  <button type="button" class="nb-btn-regenerate" style="flex:1;" onclick="document.getElementById('generateForm').submit();">↺ REGENERATE</button>
+              </div>
+          {% endif %}
+      {% else %}
+          <div class="nb-terminal">
+            <div class="nb-terminal-line">> AWAITING STORY INSTRUCTIONS...<span class="nb-cursor">█</span></div>
+            <div class="nb-terminal-sub">Fill out the settings on the left and click Generate.</div>
+          </div>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block footer %}
+<footer class="nb-footer">
+  <span class="nb-footer-text">Kids Comic Library</span>
+  <span class="nb-footer-brand">© 2024 Kids Comic Library — Powered by AI</span>
+  <a class="nb-footer-text" href="{{ url_for('logout') }}" style="text-decoration:none;">LOGOUT</a>
+</footer>
+{% endblock %}

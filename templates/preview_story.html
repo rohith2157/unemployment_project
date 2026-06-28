@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Preview: {{ story.title }} - Kids Comic Library{% endblock %}
+
+{% block content %}
+<!-- Admin Action Bar -->
+<div class="neo-box p-4 mb-4 d-flex justify-content-between align-items-center flex-wrap gap-3 border-3 bg-white mt-4">
+    <div class="d-flex align-items-center gap-3">
+        <span class="badge {% if story.status == 'published' %}bg-cyan{% else %}bg-yellow{% endif %} text-dark fs-6 px-3 py-2 border-dark border-2">
+            STATUS: {{ story.status | upper }}
+        </span>
+        <span class="text-dark fw-bold">CREATED: {{ story.created_at.strftime('%Y-%m-%d') if story.created_at else 'N/A' }}</span>
+    </div>
+    
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-light border-dark border-2 px-4">BACK TO DASHBOARD</a>
+        
+        {% if story.status == 'draft' %}
+        <form action="{{ url_for('publish_story', story_id=story.id) }}" method="POST" class="m-0">
+            <button type="submit" class="btn btn-primary-custom border-dark border-2 px-4">🚀 PUBLISH STORY</button>
+        </form>
+        {% else %}
+        <form action="{{ url_for('unpublish_story', story_id=story.id) }}" method="POST" class="m-0">
+            <button type="submit" class="btn bg-purple border-dark border-2 text-dark px-4">📥 UNPUBLISH STORY</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Story Preview Content -->
+<div class="mb-4 neo-box p-5 bg-white border-3">
+    <h1 class="font-heading display-4 fw-bold mb-4 text-dark text-uppercase">{{ story.title }}</h1>
+    <div class="d-flex gap-2 flex-wrap mb-4">
+        <span class="badge border-dark border-2 text-dark fs-6 px-3 py-2 {% if story.moral|lower == 'respect' %}bg-dark text-white{% elif story.moral|lower == 'honesty' %}bg-yellow{% elif story.moral|lower == 'courage' %}bg-cyan{% elif story.moral|lower == 'sharing' %}bg-purple{% elif story.moral|lower == 'kindness' %}bg-yellow{% elif story.moral|lower == 'patience' %}bg-cyan{% else %}bg-light{% endif %}">MORAL: {{ story.moral | upper }}</span>
+        <span class="badge bg-light text-dark border-dark border-2 fs-6 px-3 py-2">THEME: {{ story.theme | upper }}</span>
+        <span class="badge bg-light text-dark border-dark border-2 fs-6 px-3 py-2">AGE: {{ story.age }}</span>
+        <span class="badge bg-light text-dark border-dark border-2 fs-6 px-3 py-2">CHARACTER: {{ story.character | upper }}</span>
+    </div>
+
+    {% if story.is_upload %}
+        <div class="mt-4 mb-4 text-center">
+            {% if story.file_path.endswith('.pdf') %}
+                <div id="pdf-viewer-{{ story.id }}" style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 24px;">
+                    <div id="pdf-loading-{{ story.id }}" style="font-family: 'Anton', sans-serif; font-size: 24px; text-transform: uppercase;">Loading Comic...</div>
+                </div>
+                <script>
+                    document.addEventListener("DOMContentLoaded", function() {
+                        const url = "{{ url_for('static', filename=story.file_path) }}";
+                        const container = document.getElementById('pdf-viewer-{{ story.id }}');
+                        const loading = document.getElementById('pdf-loading-{{ story.id }}');
+                        
+                        pdfjsLib.getDocument(url).promise.then(async function(pdf) {
+                            loading.style.display = 'none';
+                            for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+                                const page = await pdf.getPage(pageNum);
+                                const scale = 1.2;
+                                const viewport = page.getViewport({ scale: scale });
+                                
+                                const canvas = document.createElement('canvas');
+                                canvas.style.maxWidth = "100%";
+                                canvas.style.height = "auto";
+                                canvas.style.border = "3px solid #000";
+                                canvas.style.boxShadow = "6px 6px 0 #000";
+                                canvas.style.background = "#fff";
+                                
+                                const context = canvas.getContext('2d');
+                                canvas.height = viewport.height;
+                                canvas.width = viewport.width;
+                                
+                                container.appendChild(canvas);
+                                
+                                const renderContext = {
+                                    canvasContext: context,
+                                    viewport: viewport
+                                };
+                                await page.render(renderContext).promise;
+                            }
+                        }).catch(err => {
+                            loading.innerHTML = `Error loading PDF: ${err.message}`;
+                        });
+                    });
+                </script>
+            {% else %}
+                <img src="{{ url_for('static', filename=story.file_path) }}" class="img-fluid" style="border: 3px solid #000; box-shadow: 6px 6px 0px 0px #000;" alt="Comic Upload">
+            {% endif %}
+        </div>
+    {% else %}
+        <div class="row row-cols-1 row-cols-lg-2 g-5 mt-2">
+            {% for paragraph in story.content.split('\n\n') %}
+                {% if paragraph.strip() %}
+                <div class="col">
+                    <div class="comic-panel h-100 d-flex align-items-center">
+                        <p class="comic-text mb-0">{{ paragraph }}</p>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+
+<div class="mt-5 mb-5 p-5 neo-box text-center bg-yellow border-3">
+    <h2 class="font-heading text-dark fw-bold mb-3 display-6">⭐ MORAL OF THE STORY</h2>
+    <p class="display-6 fw-bold mb-0 text-dark font-heading p-4 bg-white border border-dark border-3 d-inline-block mx-auto" style="box-shadow: 6px 6px 0px 0px #000;">{{ story.moral | upper }}</p>
+</div>
+{% endblock %}

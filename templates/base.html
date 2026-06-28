@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Kids Comic Library{% endblock %}</title>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+</head>
+<body>
+
+    <!-- Floating Navbar -->
+    {% block navbar %}
+    <nav class="nav">
+        <a href="{{ url_for('index') }}" class="nav-logo text-decoration-none" style="text-decoration: none;">
+            KIDS COMIC LIBRARY
+            <span class="ai-tag">POWERED BY AI</span>
+        </a>
+        
+        <div class="nav-buttons">
+            {% if not session.get('role') %}
+                <a href="{{ url_for('parent_login') }}" class="btn-parent">Parent Login</a>
+                <a href="{{ url_for('admin_login') }}" class="btn-admin">Admin Login</a>
+            {% else %}
+                <span class="nav-welcome">WELCOME, {{ session.get('username', 'USER') | upper }}! 👋</span>
+                {% if session.get('role') == 'admin' %}
+                    <a class="btn-parent" href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+                    <a class="btn-admin" style="background-color: #00FFFF; color: #000;" href="{{ url_for('generate_story') }}">Generate</a>
+                {% else %}
+                    <a class="btn-parent" href="{{ url_for('parent_dashboard') }}">Dashboard</a>
+                {% endif %}
+                <a href="{{ url_for('logout') }}" class="btn-logout">LOGOUT</a>
+            {% endif %}
+        </div>
+    </nav>
+    {% endblock %}
+
+    <!-- Flash Messages -->
+    <div class="flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert-neo">
+                        <span>{{ message }}</span>
+                        <button onclick="this.parentElement.style.display='none'">✕</button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Content -->
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    {% block footer %}
+    <footer>
+        <div>
+            <div class="footer-logo">Kids Comic<br>Library</div>
+            <div class="footer-tagline">Magical stories with<br>powerful morals — made<br>just for little ones.</div>
+        </div>
+        <nav class="footer-nav">
+            {% if not session.get('role') %}
+                <a href="{{ url_for('parent_login') }}">Parent Login</a>
+                <a href="{{ url_for('admin_login') }}">Admin Login</a>
+            {% else %}
+                <a href="{{ url_for('logout') }}">Logout</a>
+            {% endif %}
+            <a href="{{ url_for('index') }}">Browse Stories</a>
+            <a href="#">About</a>
+        </nav>
+        <div class="footer-right">
+            <div class="footer-copyright">© 2024 Kids Comic Library</div>
+            <div class="footer-terminal">
+                <span>&gt; POWERED BY ANTHROPIC CLAUDE</span>
+                <span class="terminal-cursor"></span>
+            </div>
+        </div>
+    </footer>
+    {% endblock %}
+</body>
+</html>

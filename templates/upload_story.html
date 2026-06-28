@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Comic - Admin{% endblock %}
+
+{% block content %}
+<div class="nb-gen-section" style="justify-content: center;">
+    <div class="nb-gen-left" style="flex: 0 0 600px; max-width: 100%;">
+        <div class="nb-card-header-lemon">
+            <h2 class="nb-card-header-title">UPLOAD COMIC (MANUAL)</h2>
+            <p style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 14px; margin-top: 8px; color: #000;">Upload a PDF or image of a comic directly without AI generation.</p>
+        </div>
+        <div class="nb-card-body">
+            <form action="{{ url_for('upload_story') }}" method="POST" enctype="multipart/form-data">
+                <div class="nb-field">
+                    <label for="file" class="nb-field-label">Select Comic File (PDF or Image)</label>
+                    <input type="file" class="nb-input" id="file" name="file" accept=".pdf,.png,.jpg,.jpeg" required style="padding-bottom: 30px;">
+                </div>
+                <div class="nb-field">
+                    <label for="title" class="nb-field-label">Title</label>
+                    <input type="text" class="nb-input" id="title" name="title" placeholder="e.g. The Small Stick" required>
+                </div>
+                <div style="display: flex; gap: 16px; margin-bottom: 22px; flex-wrap: wrap;">
+                    <div class="nb-field" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+                        <label for="theme" class="nb-field-label">Theme</label>
+                        <select class="nb-input" id="theme" name="theme">
+                            <option value="Friendship">Friendship</option>
+                            <option value="Courage">Courage</option>
+                            <option value="Honesty">Honesty</option>
+                            <option value="Kindness">Kindness</option>
+                            <option value="Adventure">Adventure</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="nb-field" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+                        <label for="moral" class="nb-field-label">Moral Lesson</label>
+                        <input type="text" class="nb-input" id="moral" name="moral" placeholder="e.g. Always tell the truth" required>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 16px; margin-bottom: 22px; flex-wrap: wrap;">
+                    <div class="nb-field" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+                        <label for="character" class="nb-field-label">Main Character</label>
+                        <input type="text" class="nb-input" id="character" name="character" placeholder="e.g. A brave little dog" required>
+                    </div>
+                    <div class="nb-field" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+                        <label for="age" class="nb-field-label">Target Age</label>
+                        <input type="number" class="nb-input" id="age" name="age" min="2" max="12" value="5" required>
+                    </div>
+                </div>
+                <div class="nb-field">
+                    <label for="status" class="nb-field-label">Status</label>
+                    <select class="nb-input" id="status" name="status">
+                        <option value="draft">Draft</option>
+                        <option value="published">Published</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="nb-btn-generate" style="margin-top: 24px; margin-bottom: 0;">
+                    UPLOAD & SAVE
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

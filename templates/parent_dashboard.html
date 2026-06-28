@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Story Library - Parent Dashboard{% endblock %}
+
+{% block navbar %}
+<nav class="navbar">
+  <div class="navbar-left">
+    <span class="nav-logo">Kids Comic Library</span>
+    <span class="nav-tag">STORY LIBRARY</span>
+  </div>
+  <div class="navbar-right">
+    <span class="nav-welcome">WELCOME, {{ session.get('username', 'PARENT') | upper }}! 👋</span>
+    <form action="{{ url_for('logout') }}" method="GET" style="display:inline;">
+      <button class="btn-logout">LOGOUT</button>
+    </form>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="hero-banner">
+  <div class="hero-title">STORY<br>LIBRARY</div>
+  <div class="hero-stats">
+    <div class="stat-tag">📚 {{ stories|length }} STORIES</div>
+    <div class="stat-tag">⭐ 6 MORALS</div>
+    <div class="stat-tag">🎯 5 AGE GROUPS</div>
+  </div>
+</div>
+
+<div class="main-content">
+  
+  <form method="GET" action="{{ url_for('parent_dashboard') }}">
+    <div class="filter-bar">
+      <div class="filter-label">🔍 FILTER STORIES</div>
+      <div class="filter-row">
+        <div class="filter-group">
+          <span class="filter-group-label">MORAL:</span>
+          <select class="filter-select" name="moral">
+            <option value="">ALL</option>
+            <option value="Honesty" {% if request.args.get('moral') == 'Honesty' %}selected{% endif %}>HONESTY</option>
+            <option value="Courage" {% if request.args.get('moral') == 'Courage' %}selected{% endif %}>COURAGE</option>
+            <option value="Sharing" {% if request.args.get('moral') == 'Sharing' %}selected{% endif %}>SHARING</option>
+            <option value="Kindness" {% if request.args.get('moral') == 'Kindness' %}selected{% endif %}>KINDNESS</option>
+            <option value="Respect" {% if request.args.get('moral') == 'Respect' %}selected{% endif %}>RESPECT</option>
+            <option value="Patience" {% if request.args.get('moral') == 'Patience' %}selected{% endif %}>PATIENCE</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <span class="filter-group-label">THEME:</span>
+          <select class="filter-select" name="theme">
+            <option value="">ALL</option>
+            <option value="Animals" {% if request.args.get('theme') == 'Animals' %}selected{% endif %}>ANIMALS</option>
+            <option value="Friendship" {% if request.args.get('theme') == 'Friendship' %}selected{% endif %}>FRIENDSHIP</option>
+            <option value="Adventure" {% if request.args.get('theme') == 'Adventure' %}selected{% endif %}>ADVENTURE</option>
+            <option value="Nature" {% if request.args.get('theme') == 'Nature' %}selected{% endif %}>NATURE</option>
+            <option value="Family" {% if request.args.get('theme') == 'Family' %}selected{% endif %}>FAMILY</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <span class="filter-group-label">AGE:</span>
+          <select class="filter-select" style="min-width:90px;" name="age">
+            <option value="">ALL</option>
+            <option value="4" {% if request.args.get('age') == '4' %}selected{% endif %}>4</option>
+            <option value="5" {% if request.args.get('age') == '5' %}selected{% endif %}>5</option>
+            <option value="6" {% if request.args.get('age') == '6' %}selected{% endif %}>6</option>
+            <option value="7" {% if request.args.get('age') == '7' %}selected{% endif %}>7</option>
+            <option value="8" {% if request.args.get('age') == '8' %}selected{% endif %}>8</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-search">🔍 SEARCH</button>
+        <a href="{{ url_for('parent_dashboard') }}" class="btn-clear text-decoration-none text-dark">✕ CLEAR</a>
+      </div>
+      
+      {% if request.args.get('moral') or request.args.get('theme') or request.args.get('age') %}
+      <div class="active-filters">
+        <span class="active-filter-label">ACTIVE:</span>
+        {% if request.args.get('moral') %}
+        <span class="filter-pill">MORAL: {{ request.args.get('moral')|upper }}</span>
+        {% endif %}
+        {% if request.args.get('theme') %}
+        <span class="filter-pill" style="background:#00FFFF;">THEME: {{ request.args.get('theme')|upper }}</span>
+        {% endif %}
+        {% if request.args.get('age') %}
+        <span class="filter-pill" style="background:#FDEE00;">AGE: {{ request.args.get('age') }}</span>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </form>
+
+  <div class="count-bar">
+    <span class="count-bar-text">SHOWING {{ stories|length }} STORIES</span>
+    <span class="count-bar-right">PAGE 1 OF 1</span>
+  </div>
+
+  <div class="stories-section">
+    {% if stories %}
+    <div class="stories-grid">
+      {% for story in stories %}
+        {% set colors = ['lemon', 'cyan', 'mauve', 'black'] %}
+        {% set color = colors[loop.index0 % 4] %}
+        
+        <div class="story-card {% if loop.index0 % 3 == 1 %}offset-down{% endif %}">
+          <div class="card-header-bar {{ color }}">
+            <span class="card-moral-label">
+              {% if story.moral|lower == 'honesty' %}✦{% elif story.moral|lower == 'courage' %}⚡{% elif story.moral|lower == 'sharing' %}🤝{% elif story.moral|lower == 'kindness' %}💛{% elif story.moral|lower == 'respect' %}🌟{% else %}⏳{% endif %}
+              {{ story.moral | upper }}
+            </span>
+            <span class="card-number" style="color:{% if color == 'black' %}#fff{% else %}#000{% endif %};">#{{ "%02d" | format(loop.index) }}</span>
+          </div>
+          <div class="card-body">
+            <span class="card-emoji">
+              {% if story.moral|lower == 'honesty' %}🐰{% elif story.moral|lower == 'courage' %}🐢{% elif story.moral|lower == 'sharing' %}🦊{% elif story.moral|lower == 'kindness' %}🐻{% elif story.moral|lower == 'respect' %}🦜{% else %}🐺{% endif %}
+            </span>
+            <div class="card-title">{{ story.title }}</div>
+            <div class="card-desc">{{ story.content[:90] }}...</div>
+            <div class="card-footer">
+              <span class="badge badge-{% if color == 'lemon' %}mauve{% elif color == 'cyan' %}lemon{% else %}cyan{% endif %}">{{ story.theme }}</span>
+              <span class="badge badge-{% if color == 'lemon' %}cyan{% elif color == 'cyan' %}mauve{% else %}lemon{% endif %}">AGE {{ story.age }}</span>
+              <a class="btn-read" href="{{ url_for('read_story', story_id=story.id) }}">READ STORY →</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+    
+    <div class="pagination-section">
+      <button class="page-btn nav-btn">← PREV</button>
+      <button class="page-btn active">1</button>
+      <button class="page-btn nav-btn">NEXT →</button>
+    </div>
+    {% else %}
+    <div class="text-center p-5 bg-white border border-dark border-3" style="box-shadow: 10px 10px 0 #000;">
+        <div style="font-size: 5rem;">📚</div>
+        <h2 class="font-heading mt-3" style="font-family:'Anton', sans-serif;">NO STORIES FOUND</h2>
+        <p class="fs-5 fw-bold" style="font-family:'Space Grotesk', sans-serif;">Try adjusting your filters or check back later.</p>
+        <a href="{{ url_for('parent_dashboard') }}" class="btn-hero-primary mt-3">CLEAR FILTERS</a>
+    </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
+
+{% block footer %}
+<footer class="footer" style="background:#000; color:#fff; padding:28px 48px; display:flex; align-items:center; justify-content:space-between; margin-top:72px; border-top:3px solid #fff;">
+  <span class="footer-logo" style="font-family:'Anton',sans-serif; font-size:20px; letter-spacing:1px; text-transform:uppercase;">Kids Comic Library</span>
+  <span class="footer-copy" style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; color:#999;">© 2024 Kids Comic Library — Powered by AI</span>
+  <a class="footer-link" href="{{ url_for('logout') }}" style="font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px; color:#00FFFF; text-decoration:none; border-bottom:2px solid #00FFFF;">LOGOUT</a>
+</footer>
+{% endblock %}
